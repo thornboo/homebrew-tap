@@ -1,0 +1,32 @@
+# Spec Workflow
+.spec-workflow
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Thumbnails
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.vim/
+
+# Homebrew
+*.bottle.tar.gz
+*.bottle.json
+audit_exceptions/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+.cache/

@@ -1,0 +1,47 @@
+name: Formula Tests
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [macos-latest, macos-13]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@master
+
+      - name: Test tap
+        run: |
+          brew tap thornboo/tap ${{ github.workspace }}
+          brew tap
+
+      - name: Test formula installation
+        run: |
+          # Test each formula in the tap
+          for formula in Formula/*.rb; do
+            formula_name=$(basename "$formula" .rb)
+            echo "Testing formula: $formula_name"
+            brew install --verbose --build-from-source "$formula_name"
+            brew test "$formula_name"
+            brew uninstall "$formula_name"
+          done
+
+      - name: Audit formulas
+        run: |
+          for formula in Formula/*.rb; do
+            formula_name=$(basename "$formula" .rb)
+            echo "Auditing formula: $formula_name"
+            brew audit --strict "$formula_name"
+          done
