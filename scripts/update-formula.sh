@@ -38,7 +38,12 @@ calculate_sha256() {
 
     echo "Downloading: $url"
     if curl -sL "$url" -o "$temp_file"; then
-        sha256sum "$temp_file" | awk '{print $1}' || shasum -a 256 "$temp_file" | awk '{print $1}'
+        # Use shasum on macOS, sha256sum on Linux
+        if command -v shasum &> /dev/null; then
+            shasum -a 256 "$temp_file" | awk '{print $1}'
+        else
+            sha256sum "$temp_file" | awk '{print $1}'
+        fi
         rm "$temp_file"
         return 0
     else
@@ -82,8 +87,8 @@ if [ $? -eq 0 ]; then
     echo "✓ x86_64 Linux: $LINUX_SHA"
 fi
 
-# Clean up backup files
-rm -f "${FORMULA_FILE}.bak"
+# Clean up all backup files
+rm -f "${FORMULA_FILE}.bak"*
 
 echo ""
 echo "✓ Formula updated successfully!"

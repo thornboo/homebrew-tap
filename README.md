@@ -54,6 +54,24 @@ brew uninstall <package-name>
 brew untap thornboo/tap
 ```
 
+## For Maintainers
+
+### Testing Formulas Locally
+
+```bash
+./scripts/test-formula.sh <formula-name>
+```
+
+### Updating Formula Version
+
+```bash
+./scripts/update-formula.sh <formula-name> <new-version>
+```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on submitting new formulas or improvements.
+
 ## License
 
 MIT License - See [LICENSE](LICENSE) file for details
